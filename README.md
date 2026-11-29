@@ -66,7 +66,7 @@ Site-specific labels come from content and CMS data:
 
 - Nav and breadcrumbs: Sisältötyypit (`plural` and `url`). Types with `menu: true` appear in the header, ordered by `weight`.
 - Frontpage headings: Etusivun asetukset → each section’s Otsikko
-- Contact form on a content page (`showContactForm`): Sivuston asetukset → Yhteystietolomake sivuilla
+- Contact form on a content page (`showContactForm`): Sivuston asetukset → Yhteydenottolomake sivuilla
 - Privacy link: the content item with `layout: privacy` (its title and `url`)
 
 ## RSS

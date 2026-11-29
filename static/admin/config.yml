@@ -138,12 +138,12 @@ collections:
         widget: "boolean"
         default: false
         required: false
-      - label: "Näytä yhteystietolomake"
+      - label: "Näytä yhteydenottolomake"
         name: "showContactForm"
         widget: "boolean"
         default: false
         required: false
-        hint: "Lomake sivun lopussa. Otsikko ja teksti: Sivuston asetukset → Yhteystietolomake sivuilla."
+        hint: "Lomake sivun lopussa. Otsikko ja teksti: Sivuston asetukset → Yhteydenottolomake sivuilla."
       - label: "Näytä kaikki henkilöt"
         name: "showPeople"
         widget: "boolean"
@@ -672,11 +672,11 @@ collections:
                 name: "address"
                 widget: "text"
                 required: false
-          - label: "Yhteystietolomake sivuilla"
+          - label: "Yhteydenottolomake sivuilla"
             name: "contact_form"
             widget: "object"
             collapsed: false
-            hint: "Otsikko ja teksti, kun sivulle on valittu Näytä yhteystietolomake. Etusivun lomakkeella on omat kenttänsä osiossa."
+            hint: "Otsikko ja teksti, kun sivulle on valittu Näytä yhteydenottolomake. Etusivun lomakkeella on omat kenttänsä osiossa."
             fields:
               - label: "Otsikko"
                 name: "title"
