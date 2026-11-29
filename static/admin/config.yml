@@ -55,6 +55,25 @@ collections:
           - { label: "Kuvaruudukko (galleria)", value: "image-grid" }
           - { label: "Nosto, kuva oikealla", value: "featured-split" }
           - { label: "Nosto, kuva vasemmalla", value: "featured-split-left" }
+      - label: "Näytä listaus sivulla"
+        name: "show_page_listing"
+        widget: "boolean"
+        default: false
+        hint: "Saman tyypin kohteet sisältösivulla, ennen yhteydenottolomaketta."
+      - label: "Sivulistauksen näkymä"
+        name: "page_listing_view"
+        widget: "select"
+        default: "list"
+        hint: "Käytössä kun Näytä listaus sivulla on päällä. Samat vaihtoehdot kuin listasivun näkymässä."
+        options:
+          - { label: "Oletus (lista)", value: "default" }
+          - { label: "Lista", value: "list" }
+          - { label: "Kortit (grid)", value: "cards" }
+          - { label: "Carousel - Cards", value: "carousel-cards" }
+          - { label: "Carousel - Full width poster", value: "carousel-poster" }
+          - { label: "Kuvaruudukko (galleria)", value: "image-grid" }
+          - { label: "Nosto, kuva oikealla", value: "featured-split" }
+          - { label: "Nosto, kuva vasemmalla", value: "featured-split-left" }
       - label: "Kohteen sivupohja"
         name: "item_template"
         widget: "select"

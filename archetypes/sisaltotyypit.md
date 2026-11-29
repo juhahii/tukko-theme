@@ -5,6 +5,8 @@ url: "/{{ .File.ContentBaseName }}/"
 menu: true
 weight: 100
 listing: list
+show_page_listing: false
+page_listing_view: list
 item_template: default
 show_used_product: false
 empty: "Ei kohteita."
