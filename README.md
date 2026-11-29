@@ -45,7 +45,8 @@ The example includes `[imaging]` and the `assets/media` → `static/media` mount
 
 The site still needs:
 
-- `content/content/` plus virtual lists (`content/tuotteet/_index.md`, `referenssit`, `kampanjat`, `sivut`, `palvelut`)
+- `content/sisaltotyypit/` — one file per type. The theme’s `exampleSite/content/sisaltotyypit/` has Tuote, Referenssi, Sivu, Kampanja and Palvelu; copy those, then add or delete in CMS (**Sisältötyypit**). The type’s `url` is the list page (`/tuotteet/` etc.).
+- `content/content/` for actual pages
 - `content/people/` and `content/manufacturers/` with `_build.render: never` (widgets only)
 - `data/site.yaml`, `data/frontpage.yaml`, `data/consent.yaml`
 - `assets/media/` for uploads (`media_folder` in Decap). Originals are mounted at `/media/` for CMS preview; templates process them to WebP/JPEG.
@@ -53,7 +54,9 @@ The site still needs:
 
 CMS config is served from this theme (`static/admin/`). Override it in the site with `static/admin/config.yml` if a project needs extra fields.
 
-Frontpage sections live in `data/frontpage.yaml` as a list (`sections`). Each block has the same fields: copy, image, **Osion asettelu** (default / hero), **Näkymä** (how listed items look), and **Listaa sisältöä** (optional content type, people, manufacturers, or the contact form).
+Frontpage sections live in `data/frontpage.yaml` as a list (`sections`). Each block has the same fields: copy, image, **Osion asettelu**, **Näkymä**, **Listaa sisältöä** (relation to Sisältötyypit), and **Lisäosa** (people, manufacturers, or the contact form).
+
+Sisältö CMS filters/groups and the content-type dropdown read the Sisältötyypit collection. Adding a type is enough; no theme edit.
 
 ## Language
 
@@ -61,13 +64,13 @@ Tukko is **Finnish-only**. Buttons, 404, consent UI, form labels, and the Decap 
 
 Site-specific labels come from content and CMS data:
 
-- Nav and breadcrumbs: titles of `content/tuotteet/_index.md` (and referenssit, kampanjat, sivut, palvelut)
+- Nav and breadcrumbs: Sisältötyypit (`plural` and `url`). Types with `menu: true` appear in the header, ordered by `weight`.
 - Frontpage headings: Etusivun asetukset → each section’s Otsikko
 - Privacy link: the content item with `layout: privacy` (its title and `url`)
 
 ## RSS
 
-`/index.xml` is the site-wide feed of latest public Sisältö (Tuote, Referenssi, Sivu, Kampanja, Palvelu). Section feeds (`/tuotteet/index.xml` etc.) list that type. People, manufacturers, and the privacy page are omitted.
+`/index.xml` is the site-wide feed of latest public Sisältö (every type in Sisältötyypit). Each type’s list page has its own feed. People, manufacturers, and the privacy page are omitted.
 
 ## Requires
 

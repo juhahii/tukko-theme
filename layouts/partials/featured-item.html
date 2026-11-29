@@ -19,7 +19,7 @@
       {{ end }}
     {{ else if eq $type "reference" }}
       {{ with $item.Params.usedProduct }}
-        {{ $product := partial "rel-by-slug.html" (dict "pages" (where site.RegularPages "Params.content_type" "Tuote") "key" .) }}
+        {{ $product := partial "rel-by-slug.html" (dict "pages" (partial "product-pages.html" .) "key" .) }}
         <small>Käytetty: {{ if $product }}{{ $product.Title }}{{ else }}{{ . }}{{ end }}</small>
       {{ end }}
     {{ end }}
@@ -40,7 +40,7 @@
     {{ end }}
   {{ else if eq $type "reference" }}
     {{ with $item.Params.usedProduct }}
-      {{ $product := partial "rel-by-slug.html" (dict "pages" (where site.RegularPages "Params.content_type" "Tuote") "key" .) }}
+      {{ $product := partial "rel-by-slug.html" (dict "pages" (partial "product-pages.html" .) "key" .) }}
       <small>Käytetty: {{ if $product }}{{ $product.Title }}{{ else }}{{ . }}{{ end }}</small>
     {{ end }}
   {{ end }}

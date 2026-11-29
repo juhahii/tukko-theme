@@ -14,7 +14,7 @@
       {{ with $item.Params.price }}<p class="list-item-meta card-price">{{ . }}</p>{{ end }}
     {{ else if eq $type "reference" }}
       {{ with $item.Params.usedProduct }}
-        {{ $product := partial "rel-by-slug.html" (dict "pages" (where site.RegularPages "Params.content_type" "Tuote") "key" .) }}
+        {{ $product := partial "rel-by-slug.html" (dict "pages" (partial "product-pages.html" .) "key" .) }}
         <p class="list-item-meta">
           {{ if $product }}Käytetty: <a href="{{ $product.RelPermalink }}">{{ $product.Title }}</a>
           {{ else }}Käytetty: {{ . }}{{ end }}

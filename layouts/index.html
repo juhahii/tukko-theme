@@ -1,27 +1,32 @@
 {{ define "main" }}
 {{ range $i, $sec := partial "frontpage-sections.html" . }}
   {{ $list := $sec.list | default "none" }}
+  {{ $widget := $sec.widget | default "" }}
   {{ $slug := $sec.slug | default "" }}
   {{ if not $slug }}{{ with $sec.title }}{{ $slug = . | urlize }}{{ end }}{{ end }}
   {{ if not $slug }}{{ $slug = printf "s-%d" (add $i 1) }}{{ end }}
-  {{ $widget := "" }}
+  {{ if not $widget }}
+    {{ if eq $list "people" }}{{ $widget = "people" }}{{ $list = "none" }}
+    {{ else if eq $list "manufacturers" }}{{ $widget = "manufacturers" }}{{ $list = "none" }}
+    {{ else if eq $list "contact" }}{{ $widget = "contact" }}{{ $list = "none" }}
+    {{ end }}
+  {{ end }}
   {{ $ptype := "landing" }}
   {{ $contentType := "" }}
   {{ $landing := true }}
-  {{ if eq $list "Tuote" }}{{ $contentType = "Tuote" }}{{ $ptype = "product" }}{{ $landing = false }}
-  {{ else if eq $list "Referenssi" }}{{ $contentType = "Referenssi" }}{{ $ptype = "reference" }}{{ $landing = false }}
-  {{ else if eq $list "Palvelu" }}{{ $contentType = "Palvelu" }}{{ $ptype = "service" }}{{ $landing = false }}
-  {{ else if eq $list "Sivu" }}{{ $contentType = "Sivu" }}{{ $ptype = "page" }}{{ $landing = false }}
-  {{ else if eq $list "Kampanja" }}{{ $contentType = "Kampanja" }}{{ $ptype = "kampanja" }}{{ $landing = false }}
-  {{ else if eq $list "people" }}{{ $widget = "people" }}{{ $ptype = "people" }}{{ $landing = false }}
-  {{ else if eq $list "manufacturers" }}{{ $widget = "manufacturers" }}{{ $ptype = "manufacturers" }}{{ $landing = false }}
-  {{ else if eq $list "contact" }}{{ $widget = "contact" }}{{ $ptype = "contact" }}{{ $landing = false }}
+  {{ if eq $widget "people" }}{{ $ptype = "people" }}{{ $landing = false }}
+  {{ else if eq $widget "manufacturers" }}{{ $ptype = "manufacturers" }}{{ $landing = false }}
+  {{ else if eq $widget "contact" }}{{ $ptype = "contact" }}{{ $landing = false }}
+  {{ else if and $list (ne $list "none") }}
+    {{ $contentType = $list }}
+    {{ $ptype = partial "item-kind.html" (dict "Params" (dict "content_type" $list)) }}
+    {{ $landing = false }}
   {{ end }}
   {{ $items := slice }}
   {{ if $contentType }}
     {{ $limit := $sec.limit | default 3 }}
     {{ $items = where (where site.RegularPages "Params.content_type" $contentType) "Params.featureInFrontpage" true | first $limit }}
   {{ end }}
-  {{ partial "frontpage-section.html" (dict "items" $items "config" $sec "type" $ptype "slug" $slug "landing" $landing "widget" $widget) }}
+  {{ partial "frontpage-section.html" (dict "items" $items "config" $sec "type" $ptype "slug" $slug "landing" $landing "widget" $widget "listType" $contentType) }}
 {{ end }}
 {{ end }}

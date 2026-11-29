@@ -66,7 +66,7 @@
         {{ if eq $kind "product" }}{{ with .Params.price }} — {{ . }}{{ end }}{{ end }}
         {{ if eq $kind "reference" }}
           {{ with .Params.usedProduct }}
-            {{ $product := partial "rel-by-slug.html" (dict "pages" (where site.RegularPages "Params.content_type" "Tuote") "key" .) }}
+            {{ $product := partial "rel-by-slug.html" (dict "pages" (partial "product-pages.html" .) "key" .) }}
             ({{ if $product }}{{ $product.Title }}{{ else }}{{ . }}{{ end }})
           {{ end }}
         {{ end }}

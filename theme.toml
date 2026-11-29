@@ -1,6 +1,6 @@
 name = "Tukko"
 license = "UNLICENSED"
-description = "Hugo + Decap theme for small Finnish business sites. Single content type (Tuote, Referenssi, Sivu, Kampanja), frontpage sections, people and manufacturer widgets."
+description = "Hugo + Decap theme for small Finnish business sites. Configurable content types, frontpage sections, people and manufacturer widgets."
 homepage = ""
 tags = ["business", "company", "finnish", "decap"]
 features = ["products", "references", "campaigns", "contact form", "cookie consent"]

@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{ $kind := partial "item-kind.html" (dict "Params" (dict "content_type" .Title)) }}
+{{ partial "section-list-page.html" (dict "page" . "fpKey" "" "contentType" .Title "ptype" $kind "empty" (.Params.empty | default "Ei kohteita.")) }}
+{{ end }}

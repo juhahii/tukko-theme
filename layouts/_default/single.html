@@ -1,13 +1,14 @@
 {{ define "main" }}
 {{ $ct := .Params.content_type | default "Sivu" }}
 {{ $tpl := .Params.page_template | default "default" }}
+{{ $kind := partial "item-kind.html" . }}
 {{ $useProduct := false }}
 {{ if eq $tpl "product" }}
   {{ $useProduct = true }}
 {{ else if eq $tpl "simple" }}
   {{ $useProduct = false }}
 {{ else }}
-  {{ $useProduct = eq $ct "Tuote" }}
+  {{ $useProduct = eq $kind "product" }}
 {{ end }}
 
 {{ if $useProduct }}
@@ -64,14 +65,12 @@
   <header class="simple-header">
     <h1>{{ .Title }}</h1>
     {{ with .Params.description }}<p class="simple-lead">{{ . }}</p>{{ end }}
-    {{ if eq $ct "Referenssi" }}
-      {{ with .Params.usedProduct }}
-        {{ $product := partial "rel-by-slug.html" (dict "pages" (where site.RegularPages "Params.content_type" "Tuote") "key" .) }}
-        <p class="simple-meta">
-          {{ if $product }}Käytetty tuote: <a href="{{ $product.RelPermalink }}">{{ $product.Title }}</a>
-          {{ else }}Käytetty tuote: {{ . }}{{ end }}
-        </p>
-      {{ end }}
+    {{ with .Params.usedProduct }}
+      {{ $product := partial "rel-by-slug.html" (dict "pages" (partial "product-pages.html" .) "key" .) }}
+      <p class="simple-meta">
+        {{ if $product }}Käytetty tuote: <a href="{{ $product.RelPermalink }}">{{ $product.Title }}</a>
+        {{ else }}Käytetty tuote: {{ . }}{{ end }}
+      </p>
     {{ end }}
   </header>
 

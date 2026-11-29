@@ -1,0 +1,8 @@
+{{ $keys := slice }}
+{{ range where site.RegularPages "Section" "sisaltotyypit" }}
+  {{ if eq .Params.item_template "product" }}
+    {{ $keys = $keys | append .Title }}
+  {{ end }}
+{{ end }}
+{{ if not $keys }}{{ $keys = slice "Tuote" }}{{ end }}
+{{ return (where site.RegularPages "Params.content_type" "in" $keys) }}

@@ -9,6 +9,7 @@
       (eq .Section "people")
       (eq .Section "manufacturers")
       (eq $path "/admin/") (hasPrefix $path "/admin/")
+      (eq $path "/sisaltotyypit/") (hasPrefix $path "/sisaltotyypit/")
       (eq $path "/content/") (hasPrefix $path "/content/")
       (eq $path "/people/") (hasPrefix $path "/people/")
       (eq $path "/manufacturers/") (hasPrefix $path "/manufacturers/")

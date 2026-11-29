@@ -85,20 +85,22 @@
 {{ $sectionName := "" }}
 {{ $sectionURL := "" }}
 {{ $ct := .Params.content_type | default "" }}
-{{ $secPage := false }}
-{{ if or (eq $ct "Tuote") (eq .Section "tuotteet") }}
-  {{ $secPage = site.GetPage "/tuotteet" }}
-{{ else if or (eq $ct "Referenssi") (eq .Section "referenssit") }}
-  {{ $secPage = site.GetPage "/referenssit" }}
-{{ else if or (eq $ct "Kampanja") (eq .Section "kampanjat") }}
-  {{ $secPage = site.GetPage "/kampanjat" }}
-{{ else if or (eq $ct "Sivu") (eq .Section "sivut") }}
-  {{ $secPage = site.GetPage "/sivut" }}
-{{ else if or (eq $ct "Palvelu") (eq .Section "palvelut") }}
-  {{ $secPage = site.GetPage "/palvelut" }}
+{{ $secPage := partial "content-type.html" $ct }}
+{{ if not $secPage }}
+  {{ if or (eq $ct "Tuote") (eq .Section "tuotteet") }}
+    {{ $secPage = site.GetPage "/tuotteet" }}
+  {{ else if or (eq $ct "Referenssi") (eq .Section "referenssit") }}
+    {{ $secPage = site.GetPage "/referenssit" }}
+  {{ else if or (eq $ct "Kampanja") (eq .Section "kampanjat") }}
+    {{ $secPage = site.GetPage "/kampanjat" }}
+  {{ else if or (eq $ct "Sivu") (eq .Section "sivut") }}
+    {{ $secPage = site.GetPage "/sivut" }}
+  {{ else if or (eq $ct "Palvelu") (eq .Section "palvelut") }}
+    {{ $secPage = site.GetPage "/palvelut" }}
+  {{ end }}
 {{ end }}
 {{ with $secPage }}
-  {{ $sectionName = .Title }}
+  {{ $sectionName = .Params.plural | default .Title }}
   {{ $sectionURL = .Permalink }}
 {{ end }}
 
@@ -117,7 +119,8 @@
 
 {{ $graph := slice $org $website $webpage }}
 
-{{ if and (eq $ct "Tuote") (not .IsHome) }}
+{{ $kind := partial "item-kind.html" . }}
+{{ if and (eq $kind "product") (not .IsHome) }}
   {{ $product := dict
     "@type" "Product"
     "@id" (printf "%s#product" .Permalink)

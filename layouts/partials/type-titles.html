@@ -1,0 +1,6 @@
+{{ $titles := slice }}
+{{ range where site.RegularPages "Section" "sisaltotyypit" }}
+  {{ $titles = $titles | append .Title }}
+{{ end }}
+{{ if not $titles }}{{ $titles = slice "Tuote" "Referenssi" "Sivu" "Kampanja" "Palvelu" }}{{ end }}
+{{ return $titles }}

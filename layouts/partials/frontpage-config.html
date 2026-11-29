@@ -1,6 +1,6 @@
 {{/*
   Frontpage section config for a list page.
-  Argument: products | references | pages | kampanjat | palvelut
+  Argument: products | references | pages | kampanjat | palvelut | or a type title (Tuote).
 */}}
 {{ $fpKey := . }}
 {{ $want := dict
@@ -10,18 +10,18 @@
   "kampanjat" "Kampanja"
   "palvelut" "Palvelu"
 }}
-{{ $list := index $want $fpKey }}
+{{ $list := index $want $fpKey | default $fpKey }}
 {{ $fp := site.Data.frontpage | default dict }}
 {{ $cfg := dict }}
 {{ $found := false }}
 {{ if $fp.sections }}
   {{ range $fp.sections }}
-    {{ if and (not $found) (eq .list $list) }}
+    {{ if and (not $found) $list (eq .list $list) }}
       {{ $cfg = . }}
       {{ $found = true }}
     {{ end }}
   {{ end }}
-{{ else }}
+{{ else if $fpKey }}
   {{ $cfg = index $fp $fpKey | default dict }}
 {{ end }}
 {{ return $cfg }}

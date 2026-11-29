@@ -9,6 +9,76 @@ media_folder: "assets/media"
 public_folder: "/media"
 
 collections:
+  - name: "sisaltotyypit"
+    label: "Sisältötyypit"
+    label_singular: "Sisältötyyppi"
+    folder: "content/sisaltotyypit"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{fields.plural}}"
+    sortable_fields: ["commit_date", "title", "weight"]
+    editor:
+      preview: false
+    fields:
+      - label: "Nimi (yksikkö)"
+        name: "title"
+        widget: "string"
+        hint: "Tämä arvo tallennetaan sisältöön, esim. Tuote. Älä vaihda kevyesti — vanhat sivut viittaavat nimeen."
+      - label: "Nimi (monikko)"
+        name: "plural"
+        widget: "string"
+        hint: "Valikon ja listasivun otsikko, esim. Tuotteet."
+      - label: "Listasivun osoite"
+        name: "url"
+        widget: "string"
+        hint: "Esim. /tuotteet/. Tyhjä = muodostetaan monikosta."
+      - label: "Näytä valikossa"
+        name: "menu"
+        widget: "boolean"
+        default: true
+      - label: "Valikon järjestys"
+        name: "weight"
+        widget: "number"
+        value_type: "int"
+        default: 50
+      - label: "Listasivun näkymä"
+        name: "listing"
+        widget: "select"
+        default: "list"
+        options:
+          - { label: "Oletus (lista)", value: "default" }
+          - { label: "Lista", value: "list" }
+          - { label: "Kortit (grid)", value: "cards" }
+          - { label: "Carousel - Cards", value: "carousel-cards" }
+          - { label: "Carousel - Full width poster", value: "carousel-poster" }
+          - { label: "Kuvaruudukko (galleria)", value: "image-grid" }
+          - { label: "Nosto, kuva oikealla", value: "featured-split" }
+          - { label: "Nosto, kuva vasemmalla", value: "featured-split-left" }
+      - label: "Kohteen sivupohja"
+        name: "item_template"
+        widget: "select"
+        default: "default"
+        hint: "Tuotesivu = galleria, hinta ja ominaisuudet. Yksinkertainen = otsikko, kuvat, teksti."
+        options:
+          - { label: "Oletus (yksinkertainen)", value: "default" }
+          - { label: "Tuotesivu", value: "product" }
+          - { label: "Yksinkertainen", value: "simple" }
+      - label: "Näytä käytetty tuote kohteissa"
+        name: "show_used_product"
+        widget: "boolean"
+        default: false
+        hint: "Referenssien 'käytetty tuote' -kenttä listauksessa ja sivulla."
+      - label: "Tyhjän listan teksti"
+        name: "empty"
+        widget: "string"
+        required: false
+        default: "Ei kohteita."
+      - label: "body"
+        name: "body"
+        widget: "hidden"
+        default: ""
+
   - name: "content"
     label: "Sisältö"
     folder: "content/content"
@@ -17,36 +87,19 @@ collections:
     # Show content type in the Sisältö collection listing
     summary: "{{fields.content_type}} — {{title}}"
     sortable_fields: ["commit_date", "title", "content_type"]
-    view_filters:
-      - label: Tuotteet
-        field: content_type
-        pattern: Tuote
-      - label: Referenssit
-        field: content_type
-        pattern: Referenssi
-      - label: Kampanjat
-        field: content_type
-        pattern: Kampanja
-      - label: Sivut
-        field: content_type
-        pattern: Sivu
-      - label: Palvelut
-        field: content_type
-        pattern: Palvelu
     view_groups:
       - label: Sisältötyyppi
         field: content_type
     fields:
       - label: "Sisältötyyppi"
         name: "content_type"
-        widget: "select"
-        options:
-          - { label: "Tuote", value: "Tuote" }
-          - { label: "Referenssi", value: "Referenssi" }
-          - { label: "Sivu", value: "Sivu" }
-          - { label: "Kampanja", value: "Kampanja" }
-          - { label: "Palvelu", value: "Palvelu" }
+        widget: "relation"
+        collection: "sisaltotyypit"
+        searchFields: ["title", "plural"]
+        valueField: "title"
+        displayFields: ["title", "plural"]
         default: "Sivu"
+        hint: "Vaihtoehdot tulevat kokoelmasta Sisältötyypit. Ryhmittely listassa seuraa samaa kenttää."
       - label: "Sivupohja"
         name: "page_template"
         widget: "select"
@@ -65,7 +118,7 @@ collections:
         name: "url"
         widget: "string"
         required: false
-        hint: "Täyttyy automaattisesti tallennettaessa: /tuotteet/slug/, /referenssit/slug/, /kampanjat/slug/, /palvelut/slug/ tai /sivut/slug/. Voit yliajaa käsin."
+        hint: "Täyttyy automaattisesti tallennettaessa tyypin listasivun polun mukaan, esim. /tuotteet/slug/. Voit yliajaa käsin."
       - label: "Kuvaus"
         name: "description"
         widget: "text"
@@ -230,7 +283,7 @@ collections:
         valueField: "{{slug}}"
         displayFields: ["title"]
         required: false
-        hint: "Tallennetaan slugina. Tuotteen nimen vaihto ei katkaise referenssin linkkiä."
+        hint: "Tallennetaan slugina. Näkyy tyypeissä, joissa 'Näytä käytetty tuote' on päällä. Valinnat ovat kaikki Sisältö-kohteet."
 
   # Asetukset (site-wide and frontpage settings)
   - name: "frontpage"
@@ -316,16 +369,21 @@ collections:
                     hint: "Tyhjä = pelkkä teksti. Polku (/tuotteet/), ankkuri (#osio-yhteystiedot), tel:/mailto: tai ulkoinen osoite."
               - label: "Listaa sisältöä"
                 name: "list"
+                widget: "relation"
+                collection: "sisaltotyypit"
+                searchFields: ["title", "plural"]
+                valueField: "title"
+                displayFields: ["plural", "title"]
+                required: false
+                hint: "Tyhjä = ei sisältölistaa. Vaihtoehdot tulevat kokoelmasta Sisältötyypit."
+              - label: "Lisäosa"
+                name: "widget"
                 widget: "select"
-                default: "none"
-                hint: "Valinnainen. Osio voi olla pelkkä otsikko ja teksti, tai sen alla listataan valitun tyypin kohteet."
+                default: ""
+                required: false
+                hint: "Henkilöt, valmistajat tai lomake. Jos valittu, sisältötyyppilista jätetään huomiotta."
                 options:
-                  - { label: "Ei listaa", value: "none" }
-                  - { label: "Tuotteet", value: "Tuote" }
-                  - { label: "Referenssit", value: "Referenssi" }
-                  - { label: "Palvelut", value: "Palvelu" }
-                  - { label: "Sivut", value: "Sivu" }
-                  - { label: "Kampanjat", value: "Kampanja" }
+                  - { label: "Ei", value: "" }
                   - { label: "Henkilöt", value: "people" }
                   - { label: "Valmistajat", value: "manufacturers" }
                   - { label: "Yhteydenottolomake", value: "contact" }
@@ -617,6 +675,7 @@ collections:
             name: "menu"
             widget: "object"
             collapsed: true
+            hint: "Käytössä vain jos Sisältötyypit-kokoelmaa ei ole. Muuten valikko tulee tyypeistä (Näytä valikossa)."
             fields:
               - label: "Näytä Tuotteet"
                 name: "products"
@@ -642,7 +701,7 @@ collections:
             name: "listings"
             widget: "object"
             collapsed: false
-            hint: "Miten /tuotteet/, /palvelut/ ja muut osiosivut näyttävät kohteet. Samat vaihtoehdot kuin etusivun näyttötila."
+            hint: "Käytössä vain jos Sisältötyypit-kokoelmaa ei ole. Muuten listasivun näkymä tulee tyypin kentästä Listasivun näkymä."
             fields:
               - label: "Tuotteet"
                 name: "products"

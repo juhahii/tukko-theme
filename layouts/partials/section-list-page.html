@@ -3,8 +3,10 @@
 {{ if not (partial "show-subpages.html" $fpKey) }}
   {{ partial "hidden-section.html" $page }}
 {{ else }}
-  {{ $cfg := partial "frontpage-config.html" $fpKey }}
-  <h2>{{ $cfg.title | default $page.Title }}</h2>
+  {{ $cfg := dict }}
+  {{ if $fpKey }}{{ $cfg = partial "frontpage-config.html" $fpKey }}{{ end }}
+  {{ if not $cfg.title }}{{ $cfg = partial "frontpage-config.html" .contentType }}{{ end }}
+  <h2>{{ $cfg.title | default $page.Params.plural | default $page.Title }}</h2>
   {{ with $cfg.content }}<div class="section-content">{{ . | markdownify }}</div>{{ end }}
   {{ partial "section-ctas.html" $cfg.ctas }}
   {{ $items := where site.RegularPages "Params.content_type" .contentType }}
@@ -12,5 +14,11 @@
   {{ with site.Data.site.listings }}
     {{ with (index . $fpKey) }}{{ $display = . }}{{ end }}
   {{ end }}
-  {{ partial "content-list.html" (dict "items" $items "type" $.ptype "display" $display "slug" $fpKey "empty" $.empty "showNavigation" true) }}
+  {{ with (partial "content-type.html" .contentType) }}
+    {{ with .Params.listing }}{{ $display = . }}{{ end }}
+  {{ end }}
+  {{ $slug := $fpKey }}
+  {{ if not $slug }}{{ with $page.File }}{{ $slug = .BaseFileName }}{{ end }}{{ end }}
+  {{ if not $slug }}{{ $slug = $.contentType }}{{ end }}
+  {{ partial "content-list.html" (dict "items" $items "type" $.ptype "display" $display "slug" $slug "empty" $.empty "showNavigation" true) }}
 {{ end }}

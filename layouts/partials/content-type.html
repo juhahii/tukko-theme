@@ -1,0 +1,14 @@
+{{/*
+  Find a sisältötyyppi page by title, slug, or filename.
+  Argument: string (e.g. "Tuote" or "tuote"). Empty if missing.
+*/}}
+{{ $key := . | default "" }}
+{{ $out := "" }}
+{{ if $key }}
+  {{ range where site.RegularPages "Section" "sisaltotyypit" }}
+    {{ if and (not $out) (or (eq .Title $key) (eq .File.ContentBaseName $key) (eq (.Slug | default "") $key)) }}
+      {{ $out = . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $out }}

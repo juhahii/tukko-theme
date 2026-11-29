@@ -1,8 +1,15 @@
 {{ $ct := .Params.content_type | default "" }}
 {{ $kind := "page" }}
-{{ if eq $ct "Tuote" }}{{ $kind = "product" }}
-{{ else if eq $ct "Referenssi" }}{{ $kind = "reference" }}
-{{ else if eq $ct "Kampanja" }}{{ $kind = "kampanja" }}
-{{ else if eq $ct "Palvelu" }}{{ $kind = "service" }}
+{{ $t := partial "content-type.html" $ct }}
+{{ if $t }}
+  {{ if eq $t.Params.item_template "product" }}{{ $kind = "product" }}
+  {{ else if $t.Params.show_used_product }}{{ $kind = "reference" }}
+  {{ end }}
+{{ else }}
+  {{ if eq $ct "Tuote" }}{{ $kind = "product" }}
+  {{ else if eq $ct "Referenssi" }}{{ $kind = "reference" }}
+  {{ else if eq $ct "Kampanja" }}{{ $kind = "kampanja" }}
+  {{ else if eq $ct "Palvelu" }}{{ $kind = "service" }}
+  {{ end }}
 {{ end }}
 {{ return $kind }}

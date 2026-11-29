@@ -18,7 +18,21 @@
           Kampanja: 'kampanjat',
           Palvelu: 'palvelut'
         };
-        var AUTO = /\/(tuotteet|referenssit|sivut|kampanjat|palvelut)\/[^/]+\/?$/;
+
+        function prefixList() {
+          var types = window.__tukkoTypes;
+          if (Array.isArray(types) && types.length) {
+            return types.map(function (t) { return t.prefix; }).filter(Boolean);
+          }
+          return Object.keys(PREFIX).map(function (k) { return PREFIX[k]; });
+        }
+
+        function autoUrlRe() {
+          var parts = prefixList().map(function (p) {
+            return String(p).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          });
+          return new RegExp('/(' + parts.join('|') + ')/[^/]+/?$');
+        }
 
         function slugify(str) {
           return String(str || '')
@@ -33,8 +47,18 @@
             .replace(/^-+|-+$/g, '');
         }
 
+        function prefixFor(type) {
+          var types = window.__tukkoTypes;
+          if (Array.isArray(types)) {
+            for (var i = 0; i < types.length; i++) {
+              if (types[i] && types[i].title === type && types[i].prefix) return types[i].prefix;
+            }
+          }
+          return PREFIX[type] || 'sivut';
+        }
+
         function publicUrl(type, slug) {
-          var prefix = PREFIX[type] || 'sivut';
+          var prefix = prefixFor(type);
           var s = String(slug || '').replace(/^\/+|\/+$/g, '');
           return '/' + prefix + '/' + s + '/';
         }
@@ -117,7 +141,13 @@
             })
             .catch(function () { return loadSisaltoFromGateway(); })
             .then(function (opts) {
-              var list = Array.isArray(opts) ? opts : [];
+              var list = [];
+              if (opts && Array.isArray(opts.items)) {
+                list = opts.items;
+                if (Array.isArray(opts.types)) window.__tukkoTypes = opts.types;
+              } else if (Array.isArray(opts)) {
+                list = opts;
+              }
               window.__tukkoSisaltoOpts = list;
               return list;
             })
@@ -254,15 +284,26 @@
             var data = entry.get('data') || entry;
             if (!data || typeof data.get !== 'function') return data;
 
+            var collection = '';
+            if (typeof entry.getIn === 'function') {
+              collection = String(entry.getIn(['collection']) || entry.get('collection') || '');
+            }
+
+            var current = data.get('url') || '';
+            if (!current && (collection === 'sisaltotyypit' || data.get('plural'))) {
+              var plural = data.get('plural') || data.get('title') || '';
+              var typeSlug = slugify(plural);
+              if (typeSlug) return data.set('url', '/' + typeSlug + '/');
+            }
+
             var type = data.get('content_type') || 'Sivu';
             var title = data.get('title') || '';
-            var current = data.get('url') || '';
             var slug = entry.get('slug') || slugify(title);
             slug = String(slug).replace(/^.*\//, '').replace(/\.md$/, '');
             if (!slug) return data;
 
             var next = publicUrl(type, slug);
-            var shouldSet = !current || AUTO.test(String(current));
+            var shouldSet = !current || autoUrlRe().test(String(current));
             if (!shouldSet) return data;
             return data.set('url', next);
           }

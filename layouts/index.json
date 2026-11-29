@@ -1,13 +1,24 @@
-{{- $types := slice "Tuote" "Referenssi" "Sivu" "Kampanja" "Palvelu" -}}
-{{- $pages := where site.RegularPages "Params.content_type" "in" $types -}}
-{{- $out := slice -}}
+{{- $typePages := where site.RegularPages "Section" "sisaltotyypit" -}}
+{{- $types := slice -}}
+{{- $typeTitles := slice -}}
+{{- range $typePages -}}
+  {{- $prefix := strings.TrimSuffix "/" (strings.TrimPrefix "/" (.RelPermalink | default "")) -}}
+  {{- if not $prefix -}}
+    {{- with .Params.plural }}{{ $prefix = . | urlize }}{{ end -}}
+  {{- end -}}
+  {{- $types = $types | append (dict "title" .Title "plural" (.Params.plural | default .Title) "prefix" $prefix "url" .RelPermalink) -}}
+  {{- $typeTitles = $typeTitles | append .Title -}}
+{{- end -}}
+{{- if not $typeTitles }}{{ $typeTitles = partial "type-titles.html" . }}{{ end }}
+{{- $pages := where site.RegularPages "Params.content_type" "in" $typeTitles -}}
+{{- $items := slice -}}
 {{- range $pages -}}
   {{- if ne .Layout "privacy" -}}
     {{- $slug := "" -}}
     {{- with .File }}{{ $slug = .BaseFileName }}{{ end -}}
     {{- if $slug -}}
-      {{- $out = $out | append (dict "title" .Title "slug" $slug "type" (.Params.content_type | default "")) -}}
+      {{- $items = $items | append (dict "title" .Title "slug" $slug "type" (.Params.content_type | default "")) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- $out | jsonify -}}
+{{- dict "types" $types "items" $items | jsonify -}}

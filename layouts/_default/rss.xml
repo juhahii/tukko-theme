@@ -1,7 +1,9 @@
-{{- $types := slice "Tuote" "Referenssi" "Sivu" "Kampanja" "Palvelu" -}}
+{{- $typeTitles := partial "type-titles.html" . -}}
 {{- $pages := slice -}}
 {{- if .IsHome -}}
-  {{- $pages = where site.RegularPages "Params.content_type" "in" $types -}}
+  {{- $pages = where site.RegularPages "Params.content_type" "in" $typeTitles -}}
+{{- else if eq .Section "sisaltotyypit" -}}
+  {{- $pages = where site.RegularPages "Params.content_type" .Title -}}
 {{- else if eq .Section "tuotteet" -}}
   {{- $pages = where site.RegularPages "Params.content_type" "Tuote" -}}
 {{- else if eq .Section "referenssit" -}}
@@ -39,7 +41,7 @@
 {{- printf "<?xml version=%q encoding=%q standalone=%q?>" "1.0" "utf-8" "yes" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Params.plural | default .Title }} – {{ site.Title }}{{ end }}</title>
     <link>{{ .Permalink }}</link>
     <description>{{ $desc | transform.XMLEscape | safeHTML }}</description>
     <generator>Hugo</generator>
