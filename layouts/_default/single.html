@@ -102,7 +102,10 @@
 
   {{ if .Params.showContactForm }}
   <div class="contact-form-wrapper">
-    {{ with $fp.contactForm }}{{ with .title }}<h2>{{ . }}</h2>{{ end }}{{ end }}
+    {{ with site.Data.site.contact_form }}
+      {{ with .title }}<h2>{{ . }}</h2>{{ end }}
+      {{ with .content }}<div class="section-content">{{ . | markdownify }}</div>{{ end }}
+    {{ end }}
     {{ partial "contact-form.html" . }}
   </div>
   {{ end }}

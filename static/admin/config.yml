@@ -143,6 +143,7 @@ collections:
         widget: "boolean"
         default: false
         required: false
+        hint: "Lomake sivun lopussa. Otsikko ja teksti: Sivuston asetukset → Yhteystietolomake sivuilla."
       - label: "Näytä kaikki henkilöt"
         name: "showPeople"
         widget: "boolean"
@@ -671,6 +672,21 @@ collections:
                 name: "address"
                 widget: "text"
                 required: false
+          - label: "Yhteystietolomake sivuilla"
+            name: "contact_form"
+            widget: "object"
+            collapsed: false
+            hint: "Otsikko ja teksti, kun sivulle on valittu Näytä yhteystietolomake. Etusivun lomakkeella on omat kenttänsä osiossa."
+            fields:
+              - label: "Otsikko"
+                name: "title"
+                widget: "string"
+                required: false
+              - label: "Teksti"
+                name: "content"
+                widget: "text"
+                required: false
+                hint: "Näkyy otsikon ja lomakkeen välissä. Markdown käy."
           - label: "Valikko / Päänavigaatio"
             name: "menu"
             widget: "object"

@@ -1196,6 +1196,9 @@ form.contact-form .hidden {
 }
 .person-contacts a:hover { text-decoration: underline; }
 .people-widget-wrapper { margin: 2rem 0; }
+.contact-form-wrapper { margin: 2rem 0; }
+.contact-form-wrapper h2 { margin: 0 0 0.5rem; }
+.contact-form-wrapper .section-content { margin: 0 0 0.75rem; }
 
 /* Manufacturers */
 .manufacturers-widget {
