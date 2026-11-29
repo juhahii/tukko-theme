@@ -503,8 +503,14 @@ main > .frontpage-section:first-child { border-top: none; padding-top: 0; margin
   border-radius: 8px;
   min-height: 18rem;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   color: #fff;
+}
+.section-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(12, 18, 16, 0.78) 0%, rgba(12, 18, 16, 0.4) 72%, rgba(12, 18, 16, 0) 100%);
 }
 .section-hero-media {
   position: absolute;
@@ -523,8 +529,9 @@ main > .frontpage-section:first-child { border-top: none; padding-top: 0; margin
   z-index: 1;
   box-sizing: border-box;
   width: 100%;
-  padding: 3.5rem 1.15rem 1.35rem;
-  background: linear-gradient(to top, rgba(12, 18, 16, 0.82) 0%, rgba(12, 18, 16, 0.45) 55%, rgba(12, 18, 16, 0) 100%);
+  max-width: 36rem;
+  padding: 2.5rem 1.5rem;
+  background: none;
 }
 .section-hero-copy h2 {
   margin: 0 0 0.5rem;
@@ -541,15 +548,8 @@ main > .frontpage-section:first-child { border-top: none; padding-top: 0; margin
 .section-hero-copy .cta-text { color: #fff; }
 .section-hero-copy .section-ctas { margin: 1rem 0 0; }
 @media (min-width: 768px) {
-  .section-hero {
-    min-height: 28rem;
-    align-items: center;
-  }
-  .section-hero-copy {
-    max-width: 36rem;
-    padding: 2.75rem 2.5rem;
-    background: linear-gradient(to right, rgba(12, 18, 16, 0.78) 0%, rgba(12, 18, 16, 0.4) 72%, rgba(12, 18, 16, 0) 100%);
-  }
+  .section-hero { min-height: 28rem; }
+  .section-hero-copy { padding: 3rem 2rem; }
   .section-hero-copy h2 { font-size: 2rem; }
 }
 main > .frontpage-section--hero:first-child .section-hero {
