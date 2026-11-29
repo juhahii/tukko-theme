@@ -872,7 +872,9 @@ main > .frontpage-section--hero:first-child .section-hero {
 }
 .swiper-media-thumbs {
   margin-top: 0.65rem;
-  height: 56px;
+  height: 64px !important;
+  padding: 4px;
+  box-sizing: border-box;
 }
 .swiper-media-thumbs .swiper-wrapper {
   justify-content: flex-start;
@@ -885,6 +887,7 @@ main > .frontpage-section--hero:first-child .section-hero {
   overflow: hidden;
   border-radius: 6px;
   background: #fff;
+  box-sizing: border-box;
 }
 .swiper-media-thumbs .swiper-slide-thumb-active {
   opacity: 1;
@@ -1369,6 +1372,9 @@ body.gallery-open { overflow: hidden; }
   max-width: 100%;
   flex: 0 0 auto;
   margin: 0 auto;
+  padding: 4px;
+  box-sizing: content-box;
+  height: auto !important;
 }
 .gallery-swiper-thumbs .swiper-wrapper {
   transform: none !important;
@@ -1381,6 +1387,7 @@ body.gallery-open { overflow: hidden; }
   overflow: hidden;
   border-radius: 3px;
   flex-shrink: 0;
+  box-sizing: border-box;
 }
 .gallery-swiper-thumbs .swiper-slide-thumb-active {
   opacity: 1;
