@@ -2,6 +2,7 @@
 {{ $typePage := partial "content-type.html" $ct }}
 {{ if and $ct $typePage $typePage.Params.show_page_listing }}
   {{ $items := where site.RegularPages "Params.content_type" $ct }}
+  {{ $items = where $items "Params.recommend" true }}
   {{ $items = where $items "Permalink" "ne" .Permalink }}
   {{ $items = where $items "Layout" "!=" "privacy" }}
   {{ if $items }}
@@ -10,7 +11,7 @@
     {{ with $typePage.File }}{{ $slug = printf "sivu-%s" .ContentBaseName }}{{ end }}
     {{ $kind := partial "item-kind.html" . }}
     <div class="page-listing">
-      <h2>{{ $typePage.Params.plural | default $typePage.Title }}</h2>
+      {{ with $typePage.Params.page_listing_title }}<h2>{{ . }}</h2>{{ end }}
       {{ partial "content-list.html" (dict "items" $items "type" $kind "display" $display "slug" $slug "showNavigation" true) }}
     </div>
   {{ end }}

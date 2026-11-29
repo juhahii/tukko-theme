@@ -74,6 +74,11 @@ collections:
           - { label: "Kuvaruudukko (galleria)", value: "image-grid" }
           - { label: "Nosto, kuva oikealla", value: "featured-split" }
           - { label: "Nosto, kuva vasemmalla", value: "featured-split-left" }
+      - label: "Sivulistauksen otsikko"
+        name: "page_listing_title"
+        widget: "string"
+        required: false
+        hint: "Tyhjä = ei otsikkoa sisältösivun listauksen yläpuolella."
       - label: "Kohteen sivupohja"
         name: "item_template"
         widget: "select"
@@ -147,6 +152,13 @@ collections:
         widget: "boolean"
         default: false
         required: false
+        hint: "Näkyy etusivun osioissa, jotka listaavat tätä sisältötyyppiä."
+      - label: "Suosittele"
+        name: "recommend"
+        widget: "boolean"
+        default: false
+        required: false
+        hint: "Näkyy sisältösivun listauksessa, kun tyypillä on Näytä listaus sivulla."
       - label: "Näytä valikossa"
         name: "showInMenu"
         widget: "boolean"

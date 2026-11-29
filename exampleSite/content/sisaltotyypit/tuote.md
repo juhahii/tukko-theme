@@ -7,6 +7,7 @@ weight: 10
 listing: list
 show_page_listing: false
 page_listing_view: list
+page_listing_title: ""
 item_template: product
 show_used_product: false
 empty: Ei tuotteita vielä.
