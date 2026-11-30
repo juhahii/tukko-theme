@@ -28,7 +28,7 @@ collections:
       - label: "Nimi (monikko)"
         name: "plural"
         widget: "string"
-        hint: "Valikon ja listasivun otsikko, esim. Tuotteet."
+        hint: "Valikon otsikko, esim. Tuotteet. Listasivun otsikko on oma kenttä."
       - label: "Listasivun osoite"
         name: "url"
         widget: "string"
@@ -55,6 +55,16 @@ collections:
           - { label: "Kuvaruudukko (galleria)", value: "image-grid" }
           - { label: "Nosto, kuva oikealla", value: "featured-split" }
           - { label: "Nosto, kuva vasemmalla", value: "featured-split-left" }
+      - label: "Listasivun otsikko"
+        name: "list_title"
+        widget: "string"
+        required: false
+        hint: "Otsikko listasivulla, esim. /tuotteet/. Tyhjä = tyypin monikko. Ei vaikuta etusivuun."
+      - label: "Listasivun teksti"
+        name: "list_content"
+        widget: "text"
+        required: false
+        hint: "Johdanto listasivulla otsikon alla. Tyhjä = ei tekstiä. Etusivun osion teksti on eri kenttä. Markdown käy."
       - label: "Näytä listaus sivulla"
         name: "show_page_listing"
         widget: "boolean"

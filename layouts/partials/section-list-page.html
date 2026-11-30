@@ -3,12 +3,12 @@
 {{ if not (partial "show-subpages.html" $fpKey) }}
   {{ partial "hidden-section.html" $page }}
 {{ else }}
-  {{ $cfg := dict }}
-  {{ if $fpKey }}{{ $cfg = partial "frontpage-config.html" $fpKey }}{{ end }}
-  {{ if not $cfg.title }}{{ $cfg = partial "frontpage-config.html" .contentType }}{{ end }}
-  <h2>{{ $cfg.title | default $page.Params.plural | default $page.Title }}</h2>
-  {{ with $cfg.content }}<div class="section-content">{{ . | markdownify }}</div>{{ end }}
-  {{ partial "section-ctas.html" $cfg.ctas }}
+  {{ $typePage := $page }}
+  {{ if ne $page.Section "sisaltotyypit" }}
+    {{ with (partial "content-type.html" .contentType) }}{{ $typePage = . }}{{ end }}
+  {{ end }}
+  <h2>{{ $typePage.Params.list_title | default $typePage.Params.plural | default $page.Title }}</h2>
+  {{ with $typePage.Params.list_content }}<div class="section-content">{{ . | markdownify }}</div>{{ end }}
   {{ $items := where site.RegularPages "Params.content_type" .contentType }}
   {{ $display := "default" }}
   {{ with site.Data.site.listings }}

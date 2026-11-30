@@ -65,6 +65,7 @@ Tukko is **Finnish-only**. Buttons, 404, consent UI, form labels, and the Decap 
 Site-specific labels come from content and CMS data:
 
 - Nav and breadcrumbs: Sisältötyypit (`plural` and `url`). Types with `menu: true` appear in the header, ordered by `weight`.
+- List page heading and intro: Sisältötyypit → Listasivun otsikko and Listasivun teksti (independent of the frontpage section).
 - Frontpage headings: Etusivun asetukset → each section’s Otsikko
 - Contact form on a content page (`showContactForm`): Sivuston asetukset → Yhteydenottolomake sivuilla
 - Listing on a content page: Sisältötyypit → Näytä listaus sivulla, Sivulistauksen näkymä, and optional Sivulistauksen otsikko. Items with **Suosittele** appear there, above the contact form.
