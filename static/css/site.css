@@ -669,6 +669,24 @@ main > .frontpage-section--hero:first-child .section-hero {
   position: static;
   margin-top: 8px;
 }
+.swiper-cards .swiper-wrapper {
+  align-items: stretch;
+}
+.swiper-cards .swiper-slide {
+  height: auto;
+  display: flex;
+}
+.swiper-cards .card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+.swiper-cards .card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
 
 /* 404 */
 .error-page {
