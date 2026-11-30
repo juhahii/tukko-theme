@@ -692,6 +692,13 @@ main > .frontpage-section--hero:first-child .section-hero {
   display: flex;
   flex-direction: column;
 }
+.swiper-cards .card img,
+.swiper-cards .card .teaser-img {
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
 
 /* 404 */
 .error-page {
