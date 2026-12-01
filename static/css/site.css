@@ -1109,6 +1109,7 @@ form.contact-form .field-optional {
   font-weight: 400;
   color: var(--color-muted);
 }
+form.contact-form input[type="text"],
 form.contact-form input[type="email"],
 form.contact-form input[type="tel"],
 form.contact-form textarea {

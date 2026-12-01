@@ -1,0 +1,29 @@
+{{ $cfgAll := dict }}
+{{ with site.Data.site.contact_form }}{{ with .fields }}{{ $cfgAll = . }}{{ end }}{{ end }}
+{{ $labels := dict "name" "Nimi" "email" "Sähköposti" "phone" "Puhelin" "message" "Viesti" }}
+{{ with .labels }}{{ $labels = . }}{{ end }}
+{{ $optional := .optional | default "(valinnainen)" }}
+{{ $defs := slice
+  (dict "key" "name" "input" "text" "autocomplete" "name" "show" false "required" false)
+  (dict "key" "email" "input" "email" "autocomplete" "email" "show" true "required" true)
+  (dict "key" "phone" "input" "tel" "autocomplete" "tel" "show" true "required" false)
+  (dict "key" "message" "input" "textarea" "autocomplete" "" "show" true "required" true)
+}}
+{{ range $defs }}
+  {{ $over := index $cfgAll .key | default dict }}
+  {{ $show := .show }}
+  {{ $req := .required }}
+  {{ if isset $over "show" }}{{ $show = index $over "show" }}{{ end }}
+  {{ if isset $over "required" }}{{ $req = index $over "required" }}{{ end }}
+  {{ if $show }}
+    {{ $label := index $labels .key | default .key }}
+    <p>
+      <label for="cf-{{ .key }}">{{ $label }}{{ if not $req }} <span class="field-optional">{{ $optional }}</span>{{ end }}</label>
+      {{ if eq .input "textarea" }}
+        <textarea id="cf-{{ .key }}" name="{{ .key }}" rows="5"{{ if $req }} required{{ end }}></textarea>
+      {{ else }}
+        <input type="{{ .input }}" id="cf-{{ .key }}" name="{{ .key }}"{{ if $req }} required{{ end }}{{ with .autocomplete }} autocomplete="{{ . }}"{{ end }} />
+      {{ end }}
+    </p>
+  {{ end }}
+{{ end }}

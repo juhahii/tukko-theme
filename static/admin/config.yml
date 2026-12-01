@@ -713,21 +713,56 @@ collections:
                 name: "address"
                 widget: "text"
                 required: false
-          - label: "Yhteydenottolomake sivuilla"
+          - label: "Yhteydenottolomake"
             name: "contact_form"
             widget: "object"
             collapsed: false
-            hint: "Otsikko ja teksti, kun sivulle on valittu Näytä yhteydenottolomake. Etusivun lomakkeella on omat kenttänsä osiossa."
+            hint: "Otsikko ja teksti sisältösivuilla. Kentät (näytä / pakollinen) koskevat kaikkia lomakkeita, myös etusivua."
             fields:
               - label: "Otsikko"
                 name: "title"
                 widget: "string"
                 required: false
+                hint: "Sisältösivulla, kun Näytä yhteydenottolomake on päällä."
               - label: "Teksti"
                 name: "content"
                 widget: "text"
                 required: false
-                hint: "Näkyy otsikon ja lomakkeen välissä. Markdown käy."
+                hint: "Näkyy otsikon ja lomakkeen välissä sisältösivulla. Markdown käy."
+              - label: "Lomakkeen kentät"
+                name: "fields"
+                widget: "object"
+                collapsed: false
+                hint: "Valitse näytettävät kentät ja onko kenttä pakollinen. Pakollinen vaikuttaa vain jos kenttä on näkyvissä."
+                fields:
+                  - label: "Nimi"
+                    name: "name"
+                    widget: "object"
+                    collapsed: false
+                    fields:
+                      - { label: "Näytä", name: "show", widget: "boolean", default: false }
+                      - { label: "Pakollinen", name: "required", widget: "boolean", default: false }
+                  - label: "Sähköposti"
+                    name: "email"
+                    widget: "object"
+                    collapsed: false
+                    fields:
+                      - { label: "Näytä", name: "show", widget: "boolean", default: true }
+                      - { label: "Pakollinen", name: "required", widget: "boolean", default: true }
+                  - label: "Puhelin"
+                    name: "phone"
+                    widget: "object"
+                    collapsed: false
+                    fields:
+                      - { label: "Näytä", name: "show", widget: "boolean", default: true }
+                      - { label: "Pakollinen", name: "required", widget: "boolean", default: false }
+                  - label: "Viesti"
+                    name: "message"
+                    widget: "object"
+                    collapsed: false
+                    fields:
+                      - { label: "Näytä", name: "show", widget: "boolean", default: true }
+                      - { label: "Pakollinen", name: "required", widget: "boolean", default: true }
           - label: "Valikko / Päänavigaatio"
             name: "menu"
             widget: "object"
