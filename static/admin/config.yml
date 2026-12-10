@@ -404,6 +404,12 @@ collections:
                   - { label: "Hero", value: "hero" }
                   - { label: "Kuva vasemmalla", value: "image-left" }
                   - { label: "Kuva oikealla", value: "image-right" }
+              - label: "Keskitä sisältö"
+                name: "centerContent"
+                widget: "boolean"
+                default: false
+                required: false
+                hint: "Keskittää otsikon, tekstin ja painikkeet. Kuva vasemmalla tai oikealla keskittää tekstipalstan myös pystysuunnassa kuvan kanssa. Hero ja koko leveys keskitetään vaakasuunnassa."
               - label: "Toimintakehotteet (CTA)"
                 name: "ctas"
                 widget: "list"

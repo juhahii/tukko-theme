@@ -511,6 +511,67 @@ main > .frontpage-section:first-child { border-top: none; padding-top: 0; margin
   .featured-split--image-left .landing-media {
     grid-column: 1;
   }
+  .landing-section--with-image:has(> .landing-text) {
+    grid-template-rows: auto;
+    align-items: start;
+  }
+  .landing-section--with-image:has(> .landing-text) > .landing-text {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .landing-section--with-image:has(> .landing-text) > .landing-media {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .landing-section--with-image.landing-section--image-left:has(> .landing-text) > .landing-text {
+    grid-column: 2;
+  }
+  .landing-section--with-image.landing-section--image-left:has(> .landing-text) > .landing-media {
+    grid-column: 1;
+  }
+  .frontpage-section--center .landing-section--with-image:has(> .landing-text) {
+    align-items: center;
+  }
+}
+.frontpage-section--center > h2,
+.frontpage-section--center .landing-text,
+.frontpage-section--center .section-hero-copy {
+  text-align: center;
+}
+.frontpage-section--center > .section-content,
+.frontpage-section--center .landing-text .section-content,
+.frontpage-section--center .section-hero-copy .section-content {
+  margin-left: auto;
+  margin-right: auto;
+}
+.frontpage-section--center .section-content ul {
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+.frontpage-section--center .section-ctas {
+  justify-content: center;
+}
+.frontpage-section--center .section-hero {
+  justify-content: center;
+}
+.frontpage-section--center .section-hero-copy {
+  margin-inline: auto;
+}
+@media (max-width: 767px) {
+  .landing-section--with-image:has(> .landing-text) > .landing-text {
+    display: contents;
+  }
+  .landing-section--with-image:has(> .landing-text) > .landing-media {
+    order: 2;
+  }
+  .landing-section--with-image:has(> .landing-text) .landing-copy {
+    order: 3;
+  }
+  .landing-section--with-image:has(> .landing-text) > .landing-text > h2 {
+    order: 1;
+  }
 }
 .featured-split {
   display: block;

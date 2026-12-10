@@ -10,6 +10,7 @@
 {{ $showHeading := $config.showHeading | default true }}
 {{ $display := $config.layout | default $config.display }}
 {{ $sectionLayout := $config.sectionLayout | default "default" }}
+{{ $center := $config.centerContent | default false }}
 {{ $isHero := and (eq $sectionLayout "hero") $image }}
 {{ $split := "" }}
 {{ if and $image (eq $sectionLayout "image-left") }}
@@ -32,7 +33,7 @@
   {{ with $listPage }}{{ $listUrl = .RelPermalink }}{{ end }}
 {{ end }}
 
-<section class="frontpage-section{{ if $landing }} landing-section{{ end }}{{ if $isHero }} frontpage-section--hero{{ end }}" id="osio-{{ $slug }}">
+<section class="frontpage-section{{ if $landing }} landing-section{{ end }}{{ if $isHero }} frontpage-section--hero{{ end }}{{ if $center }} frontpage-section--center{{ end }}" id="osio-{{ $slug }}">
   {{ if $isHero }}
     <div class="section-hero">
       <div class="section-hero-media" aria-hidden="true">
@@ -50,17 +51,19 @@
     </div>
   {{ else if $split }}
     <div class="landing-section--with-image{{ if eq $split "left" }} landing-section--image-left{{ end }}">
-      {{ if and $showHeading $config.title }}
-        <h2>{{ if $listUrl }}<a class="section-title-link" href="{{ $listUrl }}">{{ $config.title }}</a>{{ else }}{{ $config.title }}{{ end }}</h2>
-      {{ end }}
+      <div class="landing-text">
+        {{ if and $showHeading $config.title }}
+          <h2>{{ if $listUrl }}<a class="section-title-link" href="{{ $listUrl }}">{{ $config.title }}</a>{{ else }}{{ $config.title }}{{ end }}</h2>
+        {{ end }}
+        <div class="landing-copy">
+          {{ with $config.content }}
+            <div class="section-content">{{ . | markdownify }}</div>
+          {{ end }}
+          {{ partial "section-ctas.html" $config.ctas }}
+        </div>
+      </div>
       <div class="landing-media">
         {{ partial "img.html" (dict "src" $image "alt" $config.title "variant" "split" "anchor" $anchor "eager" true) }}
-      </div>
-      <div class="landing-copy">
-        {{ with $config.content }}
-          <div class="section-content">{{ . | markdownify }}</div>
-        {{ end }}
-        {{ partial "section-ctas.html" $config.ctas }}
       </div>
     </div>
   {{ else }}
