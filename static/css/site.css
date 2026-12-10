@@ -56,11 +56,12 @@ picture { display: contents; }
 }
 .header-brand img,
 .logo-small {
-  max-height: 52px;
+  max-height: 44px;
   max-width: 160px;
   width: auto;
   display: block;
   flex: 0 0 auto;
+  margin: 0.45rem 0;
 }
 .logo-text {
   font-size: 1.45rem;
