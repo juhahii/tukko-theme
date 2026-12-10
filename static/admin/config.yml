@@ -787,38 +787,46 @@ collections:
           - label: "Valikko / Päänavigaatio"
             name: "menu"
             widget: "object"
+            required: false
             collapsed: true
             hint: "Käytössä vain jos Sisältötyypit-kokoelmaa ei ole. Muuten valikko tulee tyypeistä (Näytä valikossa)."
             fields:
               - label: "Näytä Tuotteet"
                 name: "products"
                 widget: "boolean"
+                required: false
                 default: true
               - label: "Näytä Referenssit"
                 name: "references"
                 widget: "boolean"
+                required: false
                 default: true
               - label: "Näytä Sivut"
                 name: "pages"
                 widget: "boolean"
+                required: false
                 default: true
               - label: "Näytä Palvelut"
                 name: "palvelut"
                 widget: "boolean"
+                required: false
                 default: true
               - label: "Näytä Kampanjat"
                 name: "kampanjat"
                 widget: "boolean"
+                required: false
                 default: true
           - label: "Listaussivujen näyttötila"
             name: "listings"
             widget: "object"
+            required: false
             collapsed: false
             hint: "Käytössä vain jos Sisältötyypit-kokoelmaa ei ole. Muuten listasivun näkymä tulee tyypin kentästä Listasivun näkymä."
             fields:
               - label: "Tuotteet"
                 name: "products"
                 widget: "select"
+                required: false
                 default: "list"
                 options:
                   - { label: "Oletus (lista)", value: "default" }
@@ -832,6 +840,7 @@ collections:
               - label: "Palvelut"
                 name: "palvelut"
                 widget: "select"
+                required: false
                 default: "default"
                 options:
                   - { label: "Oletus (lista)", value: "default" }
@@ -845,6 +854,7 @@ collections:
               - label: "Referenssit"
                 name: "references"
                 widget: "select"
+                required: false
                 default: "list"
                 options:
                   - { label: "Oletus (lista)", value: "default" }
@@ -858,6 +868,7 @@ collections:
               - label: "Kampanjat"
                 name: "kampanjat"
                 widget: "select"
+                required: false
                 default: "list"
                 options:
                   - { label: "Oletus (lista)", value: "default" }
@@ -871,6 +882,7 @@ collections:
               - label: "Sivut"
                 name: "pages"
                 widget: "select"
+                required: false
                 default: "default"
                 options:
                   - { label: "Oletus (lista)", value: "default" }
