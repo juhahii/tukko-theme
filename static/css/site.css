@@ -369,6 +369,38 @@ main > .frontpage-section:first-child { border-top: none; padding-top: 0; margin
 .section-content { margin: 0 0 1.25rem; max-width: 42rem; }
 .section-content p { margin: 0 0 0.75rem; }
 .section-content p:last-child { margin-bottom: 0; }
+.section-content ul,
+.content ul,
+.privacy-extra ul {
+  list-style: none;
+  margin: 0 0 0.9rem;
+  padding: 0;
+}
+.section-content ul ul,
+.content ul ul,
+.privacy-extra ul ul {
+  margin-top: 0.35rem;
+}
+.section-content ul > li,
+.content ul > li,
+.privacy-extra ul > li {
+  position: relative;
+  margin: 0 0 0.4rem;
+  padding-left: 1.55rem;
+}
+.section-content ul > li::before,
+.content ul > li::before,
+.privacy-extra ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.12rem;
+  top: 0.42em;
+  width: 0.32rem;
+  height: 0.58rem;
+  border: solid var(--color-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
 .section-ctas {
   display: flex;
   flex-wrap: wrap;
