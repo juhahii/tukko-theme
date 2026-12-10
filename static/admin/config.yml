@@ -881,6 +881,10 @@ collections:
                 name: "youtube"
                 widget: "string"
                 required: false
+              - label: "LinkedIn"
+                name: "linkedin"
+                widget: "string"
+                required: false
 
   - name: "people"
     label: "Henkilöt"

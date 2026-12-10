@@ -10,7 +10,7 @@
 
     {{ $contact := .Site.Data.site.contact | default dict }}
     {{ $social := .Site.Data.site.social | default dict }}
-    {{ $hasSocial := or $social.facebook $social.x $social.instagram $social.youtube }}
+    {{ $hasSocial := or $social.facebook $social.x $social.instagram $social.youtube $social.linkedin }}
     {{ if or $contact.company_name $contact.email $contact.phone $contact.address $hasSocial }}
     <div class="footer-contact">
       {{ with $contact.company_name }}<p class="footer-company">{{ . }}</p>{{ end }}
@@ -37,6 +37,11 @@
         {{ with $social.youtube }}
           <a href="{{ . }}" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l6.425 4-6.425 4z"/></svg>
+          </a>
+        {{ end }}
+        {{ with $social.linkedin }}
+          <a href="{{ . }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.27V1.73C24 .77 23.2 0 22.23 0z"/></svg>
           </a>
         {{ end }}
       </div>

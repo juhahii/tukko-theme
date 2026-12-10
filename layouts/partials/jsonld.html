@@ -32,6 +32,7 @@
 {{ with $social.x }}{{ $same = $same | append . }}{{ end }}
 {{ with $social.instagram }}{{ $same = $same | append . }}{{ end }}
 {{ with $social.youtube }}{{ $same = $same | append . }}{{ end }}
+{{ with $social.linkedin }}{{ $same = $same | append . }}{{ end }}
 {{ if $same }}{{ $org = merge $org (dict "sameAs" $same) }}{{ end }}
 
 {{ $website := dict
