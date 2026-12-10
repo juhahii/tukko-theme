@@ -367,6 +367,10 @@ picture { display: contents; }
 .frontpage-section { margin: 2rem 0; border-top: 1px solid var(--color-border); padding-top: 1rem; }
 main > .frontpage-section:first-child { border-top: none; padding-top: 0; margin-top: 0; }
 .section-content { margin: 0 0 1.25rem; max-width: 42rem; }
+.frontpage-section > h2 {
+  max-width: 42rem;
+  margin: 0 0 0.75rem;
+}
 .section-content p { margin: 0 0 0.75rem; }
 .section-content p:last-child { margin-bottom: 0; }
 .section-content ul,
@@ -538,6 +542,7 @@ main > .frontpage-section:first-child { border-top: none; padding-top: 0; margin
 .frontpage-section--center .section-hero-copy {
   text-align: center;
 }
+.frontpage-section--center > h2,
 .frontpage-section--center > .section-content,
 .frontpage-section--center .landing-text .section-content,
 .frontpage-section--center .section-hero-copy .section-content {
