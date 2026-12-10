@@ -56,12 +56,13 @@ picture { display: contents; }
 }
 .header-brand img,
 .logo-small {
-  max-height: 44px;
-  max-width: 160px;
+  max-height: 150px;
+  max-width: 180px;
   width: auto;
+  height: auto;
   display: block;
   flex: 0 0 auto;
-  margin: 0.45rem 0;
+  margin: 0.75rem 0;
 }
 .logo-text {
   font-size: 1.45rem;
@@ -98,7 +99,7 @@ picture { display: contents; }
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
-  align-self: start;
+  align-self: center;
   width: 42px;
   height: 42px;
   padding: 9px 8px;
@@ -142,7 +143,7 @@ picture { display: contents; }
   color: var(--color-accent);
 }
 @media (max-width: 800px) {
-  .header-inner { align-items: start; }
+  .header-inner { align-items: center; }
   .nav-toggle { display: block; }
   .main-nav {
     display: none;
