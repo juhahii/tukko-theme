@@ -369,6 +369,16 @@ collections:
                 widget: "image"
                 required: false
                 hint: "Käytetään hero- sekä kuva vasemmalla- ja kuva oikealla -asetteluissa. Oletus-asettelussa kuva näytetään myös oikealla, jos se on asetettu."
+              - label: "Kuvan kohdistus"
+                name: "imageAnchor"
+                widget: "select"
+                required: false
+                default: "Center"
+                hint: "Mihin rajaus osuu, kun kuva ei mahdu kokonaan. Ylä painottaa kuvan yläosaa."
+                options:
+                  - { label: "Keskelle", value: "Center" }
+                  - { label: "Yläreunaan", value: "Top" }
+                  - { label: "Alareunaan", value: "Bottom" }
               - label: "Kuvagridi"
                 name: "imageGrid"
                 widget: "list"

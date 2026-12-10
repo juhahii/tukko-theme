@@ -6,6 +6,7 @@
 {{ $widget := .widget }}
 {{ $showSub := and (not $landing) (not $widget) }}
 {{ $image := $config.image }}
+{{ $anchor := $config.imageAnchor | default "Center" }}
 {{ $showHeading := $config.showHeading | default true }}
 {{ $display := $config.layout | default $config.display }}
 {{ $sectionLayout := $config.sectionLayout | default "default" }}
@@ -35,7 +36,7 @@
   {{ if $isHero }}
     <div class="section-hero">
       <div class="section-hero-media" aria-hidden="true">
-        {{ partial "img.html" (dict "src" $image "alt" "" "variant" "hero" "eager" true) }}
+        {{ partial "img.html" (dict "src" $image "alt" "" "variant" "hero" "anchor" $anchor "eager" true) }}
       </div>
       <div class="section-hero-copy">
         {{ if and $showHeading $config.title }}
@@ -53,7 +54,7 @@
         <h2>{{ if $listUrl }}<a class="section-title-link" href="{{ $listUrl }}">{{ $config.title }}</a>{{ else }}{{ $config.title }}{{ end }}</h2>
       {{ end }}
       <div class="landing-media">
-        {{ partial "img.html" (dict "src" $image "alt" $config.title "variant" "split" "eager" true) }}
+        {{ partial "img.html" (dict "src" $image "alt" $config.title "variant" "split" "anchor" $anchor "eager" true) }}
       </div>
       <div class="landing-copy">
         {{ with $config.content }}
