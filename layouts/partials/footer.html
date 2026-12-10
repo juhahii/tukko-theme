@@ -6,6 +6,9 @@
       {{ else }}
         <a href="/" class="footer-logo-text">{{ $.Site.Title }}</a>
       {{ end }}
+      {{ with .Site.Data.site.footer_content }}
+        <div class="footer-brand-content">{{ . | markdownify }}</div>
+      {{ end }}
     </div>
 
     {{ $contact := .Site.Data.site.contact | default dict }}

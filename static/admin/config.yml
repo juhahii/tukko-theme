@@ -602,6 +602,11 @@ collections:
             widget: "image"
             required: false
             hint: "Näkyy vain sivun alatunnisteessa."
+          - label: "Sisältö logon alla"
+            name: "footer_content"
+            widget: "markdown"
+            required: false
+            hint: "Näkyy alatunnisteessa logon alapuolella. Tyhjä = ei näytetä."
           - label: "Ylätunnisteen teksti"
             name: "header_text"
             widget: "string"

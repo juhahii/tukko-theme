@@ -199,6 +199,15 @@ picture { display: contents; }
   font-weight: 700;
   font-size: 1.35rem;
 }
+.footer-brand-content {
+  margin-top: 0.85rem;
+  max-width: 24rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.footer-brand-content > :first-child { margin-top: 0; }
+.footer-brand-content p { margin: 0 0 0.5rem; }
+.footer-brand-content p:last-child { margin-bottom: 0; }
 .footer-contact {
   line-height: 1.55;
 }
