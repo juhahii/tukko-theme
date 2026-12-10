@@ -568,13 +568,11 @@ main > .frontpage-section:first-child { border-top: none; padding-top: 0; margin
 .frontpage-section--center .section-ctas {
   justify-content: center;
 }
-.frontpage-section--center .section-image-grid,
 .frontpage-section--center .people-widget {
   max-width: 42rem;
   margin-left: auto;
   margin-right: auto;
   justify-content: center;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 }
 .frontpage-section--center .people-widget {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));

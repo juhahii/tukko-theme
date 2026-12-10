@@ -409,7 +409,7 @@ collections:
                 widget: "boolean"
                 default: false
                 required: false
-                hint: "Keskittää otsikon, tekstin ja painikkeet sekä osion kuvagridin, henkilökortit ja yhteydenottolomakkeen. Kuva vasemmalla tai oikealla keskittää tekstipalstan myös pystysuunnassa kuvan kanssa. Hero ja koko leveys keskitetään vaakasuunnassa."
+                hint: "Keskittää otsikon, tekstin ja painikkeet sekä henkilökortit ja yhteydenottolomakkeen. Kuvagridi jää koko leveydelle. Kuva vasemmalla tai oikealla keskittää tekstipalstan myös pystysuunnassa kuvan kanssa. Hero ja koko leveys keskitetään vaakasuunnassa."
               - label: "Toimintakehotteet (CTA)"
                 name: "ctas"
                 widget: "list"
