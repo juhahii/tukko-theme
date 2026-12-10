@@ -20,6 +20,7 @@ main {
   border: 1px solid var(--color-border);
   border-radius: 10px;
 }
+h1, h2, h3, h4 { line-height: 1.25; }
 a { color: var(--color-accent); }
 img {
   max-width: 100%;
