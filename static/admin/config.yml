@@ -509,6 +509,11 @@ collections:
           - label: "Bannerin teksti"
             name: "bannerText"
             widget: "text"
+          - label: "Evästeasetukset-painike"
+            name: "settingsLabel"
+            widget: "string"
+            required: false
+            hint: "Alatunnisteen painike. Tyhjä = Evästeasetukset."
           - label: "Lisäteksti tietosuojasivulle"
             name: "extraContent"
             widget: "markdown"

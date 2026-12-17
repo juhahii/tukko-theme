@@ -56,7 +56,8 @@
       {{ range sort (where .Site.RegularPages "Params.showInFooter" true) "Title" }}
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
       {{ end }}
-      <button type="button" class="footer-consent-link" data-consent="customize">Evästeasetukset</button>
+      {{ $consent := site.Data.consent | default dict }}
+      <button type="button" class="footer-consent-link" data-consent="customize">{{ $consent.settingsLabel | default "Evästeasetukset" }}</button>
     </div>
   </div>
 
