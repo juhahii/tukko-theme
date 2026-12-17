@@ -1372,9 +1372,18 @@ form.contact-form .hidden {
 .people-widget-wrapper { margin: 2rem 0; }
 .page-listing { margin: 2rem 0; }
 .page-listing > h2 { margin: 0 0 0.75rem; }
-.contact-form-wrapper { margin: 2rem 0; }
+.contact-form-wrapper { margin: 2rem 0; text-align: center; }
 .contact-form-wrapper h2 { margin: 0 0 0.5rem; }
-.contact-form-wrapper .section-content { margin: 0 0 0.75rem; }
+.contact-form-wrapper .section-content {
+  margin: 0 auto 0.75rem;
+  text-align: center;
+}
+.contact-form-wrapper .contact-form-box,
+.contact-form-wrapper form.contact-form {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
 
 /* Manufacturers */
 .manufacturers-widget {
