@@ -1,3 +1,3 @@
-{{- $key := printf "%s|%s|%t" (.src | default "") (.variant | default "gallery") (.absolute | default false) -}}
+{{- $key := printf "%s|%s|%s|%t" (.src | default "") (.variant | default "gallery") (.anchor | default "") (.absolute | default false) -}}
 {{- $p := partialCached "img-process.html" . $key | transform.Unmarshal -}}
 {{- $p.url | default "" -}}

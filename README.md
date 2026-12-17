@@ -70,6 +70,7 @@ Site-specific labels come from content and CMS data:
 - Contact form on a content page (`showContactForm`): Sivuston asetukset → Yhteydenottolomake (otsikko ja teksti)
 - Contact form fields (name, email, phone, message): Sivuston asetukset → Yhteydenottolomake → Lomakkeen kentät (Näytä / Pakollinen). Same fields on the frontpage form.
 - Featured-split “Lue lisää” button: Sivuston asetukset → Näytä Lue lisää nostoissa (`featured_split_cta`, default on).
+- Content image crop: Sisältö → Kuvan kohdistus (`imageAnchor`, Center/Top/Bottom), same as frontpage sections. Per-image override on gallery items.
 - Listing on a content page: Sisältötyypit → Näytä listaus sivulla, Sivulistauksen näkymä, and optional Sivulistauksen otsikko. Items with **Suosittele** appear there, above the contact form.
 - Privacy link: the content item with `layout: privacy` (its title and `url`)
 

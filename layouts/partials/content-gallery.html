@@ -3,17 +3,18 @@
   {{ range . }}{{ if .image }}{{ $images = $images | append . }}{{ end }}{{ end }}
 {{ end }}
 {{ if and (not $images) .Params.teaserImage }}
-  {{ $images = $images | append (dict "image" .Params.teaserImage "caption" "") }}
+  {{ $images = $images | append (dict "image" .Params.teaserImage "caption" "" "imageAnchor" .Params.imageAnchor) }}
 {{ end }}
 {{ if $images }}
 <div class="media-gallery">
   <div class="swiper swiper-media-main">
     <div class="swiper-wrapper">
       {{ range $i, $im := $images }}
+      {{ $anchor := $im.imageAnchor | default $.Params.imageAnchor | default "Center" }}
       <div class="swiper-slide">
         <figure class="media-slide">
           {{ $alt := $.Title }}{{ with $im.caption }}{{ $alt = printf "%s — %s" $.Title . }}{{ end }}
-          {{ partial "img.html" (dict "src" $im.image "alt" $alt "variant" "gallery" "eager" (eq $i 0)) }}
+          {{ partial "img.html" (dict "src" $im.image "alt" $alt "variant" "gallery" "anchor" $anchor "eager" (eq $i 0)) }}
           {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
         </figure>
       </div>
@@ -28,8 +29,9 @@
   <div class="swiper swiper-media-thumbs">
     <div class="swiper-wrapper">
       {{ range $images }}
+      {{ $anchor := .imageAnchor | default $.Params.imageAnchor | default "Center" }}
       <div class="swiper-slide">
-        {{ partial "img.html" (dict "src" .image "alt" "" "variant" "thumb") }}
+        {{ partial "img.html" (dict "src" .image "alt" "" "variant" "thumb" "anchor" $anchor) }}
       </div>
       {{ end }}
     </div>

@@ -19,8 +19,10 @@
       {{ range $items }}
         <div class="swiper-slide">
           {{ if $isPoster }}
-            {{ $poster := partial "img-url.html" (dict "src" .Params.teaserImage "variant" "split") }}
-            <a href="{{ .RelPermalink }}" class="poster-slide"{{ with $poster }} style="background-image: url('{{ . }}')"{{ end }}>
+            {{ $posterAnchor := .Params.imageAnchor | default "Center" }}
+            {{ $poster := partial "img-url.html" (dict "src" .Params.teaserImage "variant" "split" "anchor" $posterAnchor) }}
+            {{ $posterPos := partial "img-anchor-css.html" $posterAnchor }}
+            <a href="{{ .RelPermalink }}" class="poster-slide"{{ with $poster }} style="background-image: url('{{ . }}'); background-position: {{ $posterPos }}"{{ end }}>
               <div class="poster-overlay">
                 <h3>{{ .Title }}</h3>
                 {{ with .Params.description }}<p>{{ . }}</p>{{ end }}

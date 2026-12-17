@@ -4,7 +4,7 @@
 <div class="list-item">
   {{ with $item.Params.teaserImage }}
     <a class="list-item-media" href="{{ $item.RelPermalink }}">
-      {{ partial "img.html" (dict "src" . "alt" $item.Title "variant" "card") }}
+      {{ partial "img.html" (dict "src" . "alt" $item.Title "variant" "card" "anchor" ($item.Params.imageAnchor | default "Center")) }}
     </a>
   {{ end }}
   <div class="list-item-body">

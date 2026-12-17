@@ -63,10 +63,10 @@
           {{- if gt $w 400 -}}{{ $w = 400 }}{{- end -}}
           {{- $jpeg = $res.Resize (printf "%dx %s q90" $w $fmt) -}}
         {{- else if eq $variant "og" -}}
-          {{- $jpeg = $res.Fill "1200x630 Center q80 jpeg" -}}
+          {{- $jpeg = $res.Fill (printf "1200x630 %s q80 jpeg" $anchor) -}}
         {{- else -}}
-          {{- $jpeg = $res.Fill "1200x900 Center q75 jpeg" -}}
-          {{- $webp = $res.Fill "1200x900 Center q75 webp" -}}
+          {{- $jpeg = $res.Fill (printf "1200x900 %s q75 jpeg" $anchor) -}}
+          {{- $webp = $res.Fill (printf "1200x900 %s q75 webp" $anchor) -}}
         {{- end -}}
         {{- $jpegUrl := "" -}}
         {{- $webpUrl := "" -}}

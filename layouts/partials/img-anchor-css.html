@@ -1,0 +1,11 @@
+{{ $a := . | default "Center" }}
+{{ $pos := "center" }}
+{{ if eq $a "Top" }}{{ $pos = "center top" }}{{ end }}
+{{ if eq $a "Bottom" }}{{ $pos = "center bottom" }}{{ end }}
+{{ if eq $a "Left" }}{{ $pos = "left center" }}{{ end }}
+{{ if eq $a "Right" }}{{ $pos = "right center" }}{{ end }}
+{{ if eq $a "TopLeft" }}{{ $pos = "left top" }}{{ end }}
+{{ if eq $a "TopRight" }}{{ $pos = "right top" }}{{ end }}
+{{ if eq $a "BottomLeft" }}{{ $pos = "left bottom" }}{{ end }}
+{{ if eq $a "BottomRight" }}{{ $pos = "right bottom" }}{{ end }}
+{{ return $pos }}

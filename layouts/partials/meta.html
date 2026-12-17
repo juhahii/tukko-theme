@@ -17,7 +17,7 @@
 
 {{ $imgAbs := "" }}
 {{ if $img }}
-  {{ $imgAbs = partial "img-url.html" (dict "src" $img "variant" "og" "absolute" true) }}
+  {{ $imgAbs = partial "img-url.html" (dict "src" $img "variant" "og" "absolute" true "anchor" (.Params.imageAnchor | default "Center")) }}
 {{ end }}
 
 {{ $fullTitle := .Title }}

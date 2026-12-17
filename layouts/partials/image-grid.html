@@ -12,6 +12,7 @@
         {{ $gallery = $gallery | append (dict
           "src" .image
           "caption" (.caption | default "")
+          "anchor" (.imageAnchor | default $page.Params.imageAnchor | default "Center")
           "title" $page.Title
           "description" ($page.Params.description | default "")
           "url" $page.RelPermalink
@@ -23,6 +24,7 @@
     {{ $gallery = $gallery | append (dict
       "src" $page.Params.teaserImage
       "caption" ""
+      "anchor" ($page.Params.imageAnchor | default "Center")
       "title" $page.Title
       "description" ($page.Params.description | default "")
       "url" $page.RelPermalink
@@ -38,7 +40,7 @@
   {{ range $i, $img := $cells }}
     <button type="button" class="image-grid-cell" data-index="{{ $i }}" aria-label="{{ $img.title }}">
       {{ $alt := $img.title }}{{ with $img.caption }}{{ $alt = printf "%s — %s" $img.title . }}{{ end }}
-      {{ partial "img.html" (dict "src" $img.src "alt" $alt "variant" "card") }}
+      {{ partial "img.html" (dict "src" $img.src "alt" $alt "variant" "card" "anchor" ($img.anchor | default "Center")) }}
     </button>
   {{ end }}
 </div>
@@ -52,7 +54,7 @@
         {{ range $gallery }}
           <div class="swiper-slide">
             <div class="gallery-slide-inner">
-              {{ partial "img.html" (dict "src" .src "alt" .title "variant" "lightbox") }}
+              {{ partial "img.html" (dict "src" .src "alt" .title "variant" "lightbox" "anchor" (.anchor | default "Center")) }}
               <a class="gallery-meta" href="{{ .url }}">
                 <h3>{{ .title }}</h3>
                 {{ with .description }}<p>{{ . }}</p>{{ end }}
@@ -72,7 +74,7 @@
         {{ range $gallery }}
           <div class="swiper-slide">
             {{/* Same 480px card as the grid cell — skips a third Fit per photo. */}}
-            {{ partial "img.html" (dict "src" .src "alt" "" "variant" "card") }}
+            {{ partial "img.html" (dict "src" .src "alt" "" "variant" "card" "anchor" (.anchor | default "Center")) }}
           </div>
         {{ end }}
       </div>

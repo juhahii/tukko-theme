@@ -6,16 +6,20 @@
 {{ range .items }}
   {{ $page := . }}
   {{ $img := $page.Params.teaserImage }}
+  {{ $anchor := $page.Params.imageAnchor | default "Center" }}
   {{ if not $img }}
     {{ with $page.Params.mainImages }}
-      {{ with index . 0 }}{{ $img = .image }}{{ end }}
+      {{ with index . 0 }}
+        {{ $img = .image }}
+        {{ with .imageAnchor }}{{ $anchor = . }}{{ end }}
+      {{ end }}
     {{ end }}
   {{ end }}
   <a class="featured-split{{ if $img }} featured-split--with-image landing-section--with-image{{ if $imageLeft }} featured-split--image-left{{ end }}{{ end }}" href="{{ $page.RelPermalink }}">
     <h2 class="featured-split-title">{{ $page.Title }}</h2>
     {{ with $img }}
       <div class="landing-media">
-        {{ partial "img.html" (dict "src" . "alt" $page.Title "variant" "split") }}
+        {{ partial "img.html" (dict "src" . "alt" $page.Title "variant" "split" "anchor" $anchor) }}
       </div>
     {{ end }}
     <div class="landing-copy">

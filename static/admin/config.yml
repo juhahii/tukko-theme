@@ -231,6 +231,16 @@ collections:
         name: "teaserImage"
         widget: "image"
         required: false
+      - label: "Kuvan kohdistus"
+        name: "imageAnchor"
+        widget: "select"
+        required: false
+        default: "Center"
+        hint: "Mihin rajaus osuu listoissa, nostoissa ja korteissa, kun kuva ei mahdu kokonaan. Sama kuin etusivun osioissa."
+        options:
+          - { label: "Keskelle", value: "Center" }
+          - { label: "Yläreunaan", value: "Top" }
+          - { label: "Alareunaan", value: "Bottom" }
       - label: "Kuvat (pääkuvat / galleria)"
         name: "mainImages"
         widget: "list"
@@ -239,6 +249,16 @@ collections:
           - label: "Kuva"
             name: "image"
             widget: "image"
+          - label: "Kuvan kohdistus"
+            name: "imageAnchor"
+            widget: "select"
+            required: false
+            default: "Center"
+            hint: "Mihin rajaus osuu, kun kuva ei mahdu kokonaan."
+            options:
+              - { label: "Keskelle", value: "Center" }
+              - { label: "Yläreunaan", value: "Top" }
+              - { label: "Alareunaan", value: "Bottom" }
           - label: "Kuvateksti (caption, käytä referensseissä)"
             name: "caption"
             widget: "string"
