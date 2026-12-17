@@ -789,6 +789,11 @@ collections:
                     fields:
                       - { label: "Näytä", name: "show", widget: "boolean", default: true }
                       - { label: "Pakollinen", name: "required", widget: "boolean", default: true }
+          - label: "Näytä Lue lisää nostoissa"
+            name: "featured_split_cta"
+            widget: "boolean"
+            default: true
+            hint: "CTA-painike Nosto-näkymässä (kuva + teksti). Koko nosto on silti linkki."
           - label: "Valikko / Päänavigaatio"
             name: "menu"
             widget: "object"

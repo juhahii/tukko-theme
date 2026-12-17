@@ -618,11 +618,18 @@ main > .frontpage-section:first-child { border-top: none; padding-top: 0; margin
 .featured-split-title {
   color: var(--color-accent);
   text-decoration: none;
+  text-align: center;
 }
 .featured-split:hover .featured-split-title { text-decoration: underline; }
 .featured-split .landing-media { display: block; }
+.featured-split .landing-copy { text-align: center; }
+.featured-split .section-content {
+  margin-left: auto;
+  margin-right: auto;
+}
 .featured-split .section-content,
 .featured-split .section-content p { color: var(--color-text); }
+.featured-split .section-ctas { justify-content: center; }
 
 /* Hero: section image as cover, copy on top. */
 .frontpage-section--hero {

@@ -1,4 +1,8 @@
 {{ $imageLeft := .imageLeft }}
+{{ $showCta := true }}
+{{ with site.Data.site }}
+  {{ if isset . "featured_split_cta" }}{{ $showCta = index . "featured_split_cta" }}{{ end }}
+{{ end }}
 {{ range .items }}
   {{ $page := . }}
   {{ $img := $page.Params.teaserImage }}
@@ -18,9 +22,11 @@
       {{ with $page.Params.description }}
         <div class="section-content"><p>{{ . }}</p></div>
       {{ end }}
+      {{ if $showCta }}
       <div class="section-ctas">
         <span class="cta-button">Lue lisää →</span>
       </div>
+      {{ end }}
     </div>
   </a>
 {{ end }}
