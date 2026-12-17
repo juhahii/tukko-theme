@@ -554,6 +554,7 @@ main > .frontpage-section:first-child { border-top: none; padding-top: 0; margin
   }
 }
 .frontpage-section--center > h2,
+.frontpage-section--center > .section-content,
 .frontpage-section--center .landing-text,
 .frontpage-section--center .section-hero-copy {
   text-align: center;
